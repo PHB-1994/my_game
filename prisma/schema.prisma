@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // 5 이후 버전 부터는 url 사용하지 않음
+  url = env("DATABASE_URL")
+}
+
+// mapper.xml mapper.java 와 같음
+// 처음에 구조 정의 후
+// npx prisma migrate dev --name init
+// 을 이용하여 DB 에 테이블을 생성한다.
+model Score {
+  id Int @id @default(autoincrement())
+  name String
+  attempts Int
+  createdAt DateTime @default(now())
+}
